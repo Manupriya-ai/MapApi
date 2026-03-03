@@ -187,15 +187,18 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
 
         String key = "AIzaSyBwR8glfJ5SdGa-uIPAXAjtIqh6uDWNYpI";
         Call<JsonObject> apiJson = directionApi.getJson(origin, destination, key);
+
         apiJson.enqueue(new Callback<JsonObject>() {
             @Override
             public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
                 JsonObject body = response.body();
                 Log.i(this.getClass().getName(), body.toString());
+
             }
 
             @Override
             public void onFailure(Call<JsonObject> call, Throwable t) {
+                //Meke ithuru tika koooo
 
             }
         });
